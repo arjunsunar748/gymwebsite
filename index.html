@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power & Dedication Fitness Club</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff5e14;
+            --secondary: #1e2837;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #444;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background-color: var(--secondary);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 28px;
+            color: white !important;
+        }
+        
+        .navbar-brand span {
+            color: var(--primary);
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Z3ltJTIwd29ya291dHxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e45412;
+            border-color: #e45412;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+        }
+        
+        .service-box {
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            margin-bottom: 30px;
+            background: white;
+        }
+        
+        .service-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .pricing-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .pricing-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .price {
+            font-size: 40px;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+        
+        .pricing-features {
+            padding: 0;
+            margin: 20px 0;
+            list-style: none;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .animate-icon {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .testimonial-card {
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            background: white;
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+        
+        .footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-title {
+            position: relative;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .footer-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .footer-social {
+            margin-top: 20px;
+        }
+        
+        .footer-social a {
+            color: white;
+            margin-right: 15px;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        
+        .footer-social a:hover {
+            color: var(--primary);
+        }
+        
+        .payment-methods img {
+            height: 30px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                height: 80vh;
+                text-align: center;
+            }
+            
+            .navbar-brand {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">POWER <span>&</span> DEDICATION</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7">
+                    <h1 class="display-3 fw-bold mb-4">TRANSFORM YOUR <span class="text-warning">BODY.</span> TRANSFORM YOUR <span class="text-warning">LIFE.</span></h1>
+                    <p class="lead mb-5">Join Power & Dedication Fitness Club today and start your journey to a healthier, stronger you with our state-of-the-art facilities and expert trainers.</p>
+                    <a href="#pricing" class="btn btn-primary btn-lg me-3">Join Now</a>
+                    <a href="#about" class="btn btn-outline-light btn-lg">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h2 class="section-title">About Us</h2>
+                    <p class="lead">Power & Dedication is more than just a gym - it's a community of fitness enthusiasts dedicated to helping you achieve your goals.</p>
+                    <p>Founded in 2010, we've helped thousands of members transform their lives through fitness. Our world-class facilities, expert trainers, and supportive community create the perfect environment for your fitness journey.</p>
+                    <div class="row mt-4">
+                        <div class="col-sm-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Certified Trainers</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> 24/7 Access</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Modern Equipment</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Group Classes</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Nutrition Plans</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Results Guaranteed</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Z3ltJTIwd29ya291dHxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80" alt="About Us" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title text-center">Our Services</h2>
+                    <p>We offer a wide range of fitness services to help you achieve your goals</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-box text-center fade-in">
+                        <div class="service-icon animate-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h4>Strength Training</h4>
+                        <p>Build muscle and increase strength with our state-of-the-art equipment and expert guidance.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-box text-center fade-in">
+                        <div class="service-icon animate-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h4>Cardio Programs</h4>
+                        <p>Improve your cardiovascular health with our wide range of cardio equipment and classes.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-box text-center fade-in">
+                        <div class="service-icon animate-icon">
+                            <i class="fas fa-apple-alt"></i>
+                        </div>
+                        <h4>Nutrition Planning</h4>
+                        <p>Get customized nutrition plans from our certified dietitians to complement your training.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-box text-center fade-in">
+                        <div class="service-icon animate-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Group Classes</h4>
+                        <p>Join our group classes including yoga, spinning, HIIT, and more for motivation and fun.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-box text-center fade-in">
+                        <div class="service-icon animate-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h4>Personal Training</h4>
+                        <p>Get one-on-one attention with our certified personal trainers for faster results.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="service-box text-center fade-in">
+                        <div class="service-icon animate-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h4>Recovery Services</h4>
+                        <p>Speed up recovery with our massage therapy, sauna, and cryotherapy services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-5">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title text-center">Membership Plans</h2>
+                    <p>Choose the plan that works best for your fitness journey</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="pricing-card fade-in">
+                        <div class="pricing-header">
+                            <h3>Basic</h3>
+                            <div class="price">$49<span>/mo</span></div>
+                            <p>Perfect for beginners</p>
+                        </div>
+                        <div class="pricing-body p-4">
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check text-success me-2"></i> Access to all equipment</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Free fitness assessment</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Locker room access</li>
+                                <li><i class="fas fa-times text-danger me-2"></i> Group classes</li>
+                                <li><i class="fas fa-times text-danger me-2"></i> Personal training</li>
+                            </ul>
+                            <button class="btn btn-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#paymentModal" data-plan="Basic" data-price="49">Select Plan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="pricing-card fade-in">
+                        <div class="pricing-header bg-primary">
+                            <h3>Premium</h3>
+                            <div class="price">$79<span>/mo</span></div>
+                            <p>Our most popular plan</p>
+                        </div>
+                        <div class="pricing-body p-4">
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check text-success me-2"></i> Access to all equipment</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Unlimited group classes</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Locker room access</li>
+                                <li><i class="fas fa-check text-success me-2"></i> 2 personal training sessions</li>
+                                <li><i class="fas fa-times text-danger me-2"></i> Nutrition planning</li>
+                            </ul>
+                            <button class="btn btn-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#paymentModal" data-plan="Premium" data-price="79">Select Plan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="pricing-card fade-in">
+                        <div class="pricing-header">
+                            <h3>Elite</h3>
+                            <div class="price">$129<span>/mo</span></div>
+                            <p>For serious results</p>
+                        </div>
+                        <div class="pricing-body p-4">
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check text-success me-2"></i> 24/7 gym access</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Unlimited group classes</li>
+                                <li><i class="fas fa-check text-success me-2"></i> 8 personal training sessions</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Nutrition planning</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Recovery services</li>
+                            </ul>
+                            <button class="btn btn-primary w-100 mt-3" data-bs-toggle="modal" data-bs-target="#paymentModal" data-plan="Elite" data-price="129">Select Plan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title text-center">Success Stories</h2>
+                    <p>Hear from our members who have transformed their lives</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card fade-in">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Testimonial" class="testimonial-img">
+                            <div>
+                                <h5 class="mb-0">Sarah Johnson</h5>
+                                <p class="text-muted mb-0">Lost 35 lbs</p>
+                            </div>
+                        </div>
+                        <p class="mb-0">"Power & Dedication changed my life. The trainers are amazing and the community kept me motivated. I've never felt better!"</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card fade-in">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Testimonial" class="testimonial-img">
+                            <div>
+                                <h5 class="mb-0">Michael Chen</h5>
+                                <p class="text-muted mb-0">Gained 20 lbs muscle</p>
+                            </div>
+                        </div>
+                        <p class="mb-0">"The personalized training program and nutrition guidance helped me achieve results I never thought possible. Highly recommend!"</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card fade-in">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Testimonial" class="testimonial-img">
+                            <div>
+                                <h5 class="mb-0">Emily Rodriguez</h5>
+                                <p class="text-muted mb-0">Ran first marathon</p>
+                            </div>
+                        </div>
+                        <p class="mb-0">"The cardio training programs and supportive environment helped me prepare for and complete my first marathon. Thank you!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title text-center">Get In Touch</h2>
+                    <p>Have questions? We're here to help!</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control form-control-lg" placeholder="Your Name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="email" class="form-control form-control-lg" placeholder="Your Email" required>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <input type="text" class="form-control form-control-lg" placeholder="Subject">
+                            </div>
+                            <div class="col-12 mb-3">
+                                <textarea class="form-control form-control-lg" rows="5" placeholder="Your Message" required></textarea>
+                            </div>
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Power & Dedication</h4>
+                    <p>Transform your body, transform your life. Join our fitness community today and start your journey to a healthier, stronger you.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> 123 Fitness Street, Kathmandu, Nepal</p>
+                    <p><i class="fas fa-phone me-2"></i> +977 1 4567890</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@powerdedication.com</p>
+                    <p><i class="fas fa-clock me-2"></i> Open 24/7</p>
+                </div>
+                <div class="col-lg-4">
+                    <h4 class="footer-title">Payment Methods</h4>
+                    <p>We accept the following payment methods:</p>
+                    <div class="payment-methods">
+                        <img src="https://khalti.com/static/images/khalti-logo.png" alt="Khalti">
+                        <img src="https://esewa.com.np/common/images/esewa_logo.png" alt="eSewa">
+                        <img src="https://www.visa.com.np/dam/VCOM/regional/na/nepal/global-elements/images/visa-logo-800x450.jpg" alt="Visa">
+                        <img src="https://www.mastercard.us/content/dam/mccom/global/logos/logo-mastercard-mobile.svg" alt="Mastercard">
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4" style="border-color: rgba(255,255,255,0.1)">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2023 Power & Dedication Fitness Club. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3">Privacy Policy</a>
+                    <a href="#" class="text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Complete Your Membership</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Membership Details</h4>
+                            <p class="plan-name fw-bold">Plan: <span id="selectedPlan">Basic</span></p>
+                            <p class="plan-price fw-bold">Price: $<span id="selectedPrice">49</span>/month</p>
+                            
+                            <form class="mt-4">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Select Payment Method</h4>
+                            <div class="d-grid gap-2 mt-4">
+                                <button class="btn btn-outline-primary btn-payment" id="payWithEsewa">
+                                    <img src="https://esewa.com.np/common/images/esewa_logo.png" height="30" class="me-2"> Pay with eSewa
+                                </button>
+                                <button class="btn btn-outline-primary btn-payment" id="payWithKhalti">
+                                    <img src="https://khalti.com/static/images/khalti-logo.png" height="30" class="me-2"> Pay with Khalti
+                                </button>
+                                <button class="btn btn-outline-dark btn-payment">
+                                    <i class="fab fa-cc-visa me-2"></i> Credit Card
+                                </button>
+                                <button class="btn btn-outline-dark btn-payment">
+                                    <i class="fab fa-cc-mastercard me-2"></i> Debit Card
+                                </button>
+                            </div>
+                            <div class="alert alert-info mt-4">
+                                <i class="fas fa-info-circle me-2"></i> Your membership will be activated immediately after successful payment.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            function checkFade() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementBottom = element.getBoundingClientRect().bottom;
+                    const isVisible = (elementTop < window.innerHeight - 100) && (elementBottom > 0);
+                    
+                    if (isVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+            
+            // Check on load
+            checkFade();
+            
+            // Check on scroll
+            window.addEventListener('scroll', checkFade);
+            
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.backgroundColor = 'rgba(30, 40, 55, 0.95)';
+                    navbar.style.padding = '10px 0';
+                } else {
+                    navbar.style.backgroundColor = 'var(--secondary)';
+                    navbar.style.padding = '15px 0';
+                }
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Payment modal plan selection
+            const paymentModal = document.getElementById('paymentModal');
+            if (paymentModal) {
+                paymentModal.addEventListener('show.bs.modal', function(event) {
+                    const button = event.relatedTarget;
+                    const plan = button.getAttribute('data-plan');
+                    const price = button.getAttribute('data-price');
+                    
+                    document.getElementById('selectedPlan').textContent = plan;
+                    document.getElementById('selectedPrice').textContent = price;
+                });
+            }
+            
+            // Simulated payment integration
+            document.getElementById('payWithEsewa').addEventListener('click', function() {
+                alert('Redirecting to eSewa payment gateway...\n\nIn a real implementation, you would be redirected to eSewa for payment processing.');
+            });
+            
+            document.getElementById('payWithKhalti').addEventListener('click', function() {
+                alert('Redirecting to Khalti payment gateway...\n\nIn a real implementation, you would be redirected to Khalti for payment processing.');
+            });
+        });
+    </script>
+</body>
+</html>
